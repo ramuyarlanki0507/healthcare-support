@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('patient') }}">Patient</a>
+    <a href="{{ url_for('volunteer') }}">Volunteer</a>
+    <a href="{{ url_for('blood_donation') }}">Blood Donation</a>
+    <a href="{{ url_for('appointments') }}">Appointments</a>
+    <a href="{{ url_for('health_assessment') }}">Health Assessment</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <a href="{{ url_for('about') }}">About</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+
+        <h2>🩸 Blood Donor Registration</h2>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Full Name"
+                   required>
+
+            <select name="blood_group" required>
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <button type="submit">
+                Register as Donor
+            </button>
+
+        </form>
+
+        {% if message %}
+        <div class="success">
+            {{ message }}
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

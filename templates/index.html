@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Healthcare Support Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Healthcare Support Portal</h1>
+    <p>Register as a Patient, Volunteer, or Support Member</p>
+
+    <form method="POST">
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone" required>
+
+        <label>Select Role</label>
+        <select name="role" required>
+            <option value="">Choose Role</option>
+            <option value="Patient">Patient</option>
+            <option value="Volunteer">Volunteer</option>
+            <option value="Caregiver">Caregiver</option>
+        </select>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if message %}
+        <div class="success">
+            {{ message }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

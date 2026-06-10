@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Support Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('patient') }}">Patient</a>
+        <a href="{{ url_for('volunteer') }}">Volunteer</a>
+        <a href="{{ url_for('appointments') }}">Appointments</a>
+        <a href="{{ url_for('blood_donation') }}">Blood Donation</a>
+        <a href="{{ url_for('health_assessment') }}">Assessment</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>🏥 Healthcare Support Portal</h1>
+        <p>
+            Connecting Patients, Volunteers, Donors and Healthcare Services
+        </p>
+    </section>
+
+    <!-- Services -->
+    <div class="container">
+
+        <div class="services-section">
+
+            <h2 class="section-title">Our Services</h2>
+
+            <div class="service-grid">
+
+                <a href="{{ url_for('patient') }}" class="card-link">
+                    <div class="service-card">
+                        <div class="icon">🩺</div>
+                        <h3>Patient Support</h3>
+                        <p>Register patients and provide healthcare assistance.</p>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('volunteer') }}" class="card-link">
+                    <div class="service-card">
+                        <div class="icon">🤝</div>
+                        <h3>Volunteer Network</h3>
+                        <p>Connect volunteers with healthcare programs.</p>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('contact') }}" class="card-link">
+                    <div class="service-card">
+                        <div class="icon">🚑</div>
+                        <h3>Emergency Help</h3>
+                        <p>Quick access to healthcare support.</p>
+                    </div>
+                </a>
+
+                <a href="#ai-assistant" class="card-link">
+                    <div class="service-card">
+                        <div class="icon">🤖</div>
+                        <h3>AI Health Assistant</h3>
+                        <p>Analyze symptoms and receive health guidance.</p>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('appointments') }}" class="card-link">
+                    <div class="service-card">
+                        <div class="icon">📅</div>
+                        <h3>Appointments</h3>
+                        <p>Schedule appointments with specialists.</p>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('contact') }}" class="card-link">
+                    <div class="service-card">
+                        <div class="icon">💊</div>
+                        <h3>Medicine Guidance</h3>
+                        <p>Get general information about medications.</p>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('blood_donation') }}" class="card-link">
+                    <div class="service-card">
+                        <div class="icon">🩸</div>
+                        <h3>Blood Donation</h3>
+                        <p>Register as a donor and help save lives.</p>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('health_assessment') }}" class="card-link">
+                    <div class="service-card">
+                        <div class="icon">📊</div>
+                        <h3>Health Assessment</h3>
+                        <p>Receive basic wellness recommendations.</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- AI Assistant -->
+        <div id="ai-assistant" class="card ai-card">
+
+            <h2>🤖 AI Health Assistant</h2>
+
+            <p>
+                Describe your symptoms and get basic health guidance.
+            </p>
+
+            <form method="POST">
+
+                <textarea
+                    name="symptoms"
+                    rows="5"
+                    placeholder="Example: fever, headache, cough..."
+                    required></textarea>
+
+                <button type="submit">
+                    Analyze Symptoms
+                </button>
+
+            </form>
+
+            {% if ai_response %}
+            <div class="ai-result">
+                <h3>AI Recommendation</h3>
+                <p>{{ ai_response }}</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Auto Scroll Back to AI Assistant After Submit -->
+    {% if ai_response %}
+    <script>
+        window.onload = function() {
+            document.getElementById("ai-assistant")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+        };
+    </script>
+    {% endif %}
+
+</body>
+</html>

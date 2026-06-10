@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Health Assistant</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('patient') }}">Patient</a>
+    <a href="{{ url_for('volunteer') }}">Volunteer</a>
+    <a href="{{ url_for('blood_donation') }}">Blood Donation</a>
+    <a href="{{ url_for('appointments') }}">Appointments</a>
+    <a href="{{ url_for('health_assessment') }}">Health Assessment</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <a href="{{ url_for('about') }}">About</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+
+        <h2>AI Health Assistant</h2>
+
+        <p>
+            Describe your symptoms and get
+            basic health guidance.
+        </p>
+
+        <form method="POST">
+
+            <textarea
+                name="symptoms"
+                rows="6"
+                placeholder="Example: fever, headache, cough"
+                required>
+            </textarea>
+
+            <button type="submit">
+                Analyze Symptoms
+            </button>
+
+        </form>
+
+        {% if response %}
+        <div class="success">
+            <h3>AI Recommendation</h3>
+            <p>{{ response }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

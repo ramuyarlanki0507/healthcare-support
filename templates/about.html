@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About Us</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('patient') }}">Patient</a>
+    <a href="{{ url_for('volunteer') }}">Volunteer</a>
+    <a href="{{ url_for('blood_donation') }}">Blood Donation</a>
+    <a href="{{ url_for('appointments') }}">Appointments</a>
+    <a href="{{ url_for('health_assessment') }}">Health Assessment</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <a href="{{ url_for('about') }}">About</a>
+</nav>
+
+<div class="container">
+<div class="card">
+
+<h2>About Healthcare Support</h2>
+
+<p>
+This platform helps patients connect with volunteers,
+caregivers, and healthcare support services.
+</p>
+
+<p>
+Our mission is to provide accessible healthcare assistance
+through community engagement and technology.
+</p>
+
+</div>
+</div>
+
+</body>
+</html>
